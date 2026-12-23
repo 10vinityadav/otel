@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutterrific_opentelemetry/flutterrific_opentelemetry.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -33,6 +34,10 @@ class HomeScreen extends StatelessWidget {
                 debugPrint('Button 3 pressed');
               },
               child: const Text('Button 3'),
+            ),
+            ElevatedButton(
+              onPressed: () => context.go('/details'),
+              child: const Text('Go to Next Screen'),
             ),
           ],
         ),

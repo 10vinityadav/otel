@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutterrific_opentelemetry/flutterrific_opentelemetry.dart';
+import 'package:go_router/go_router.dart';
+import 'package:otel/details_screen.dart';
 import 'package:otel/home_screen.dart';
 
 Future<void> main() async {
@@ -14,6 +16,8 @@ Future<void> main() async {
     // Enable all telemetry signals
     enableMetrics: true,
     enableLogs: true,
+    enableAutoLogEvents: true,
+    detectPlatformResources: true,
     secure: false,
   );
 
@@ -25,17 +29,38 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
+final GoRouter _router = GoRouter(
+  observers: [FlutterOTel.routeObserver],
+  routes: <RouteBase>[
+    GoRoute(
+      path: '/',
+      builder: (BuildContext context, GoRouterState state) {
+        return const HomeScreen();
+      },
+      routes: <RouteBase>[
+        GoRoute(
+          path: 'details',
+          builder: (BuildContext context, GoRouterState state) {
+            return const DetailsScreen();
+          },
+        ),
+      ],
+    ),
+  ],
+);
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
+      routerConfig: _router,
       title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      navigatorObservers: [FlutterOTel.routeObserver],
-      home: const HomeScreen(),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
     );
   }
 }
